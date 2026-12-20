@@ -1,86 +1,43 @@
 "use client";
 
 import React from "react";
-import { portfolioData } from "@/data/portfolioData";
-import { Mail, ArrowUp } from "lucide-react";
-import { Github, Linkedin } from "@/components/Icons";
+import { ArrowUp } from "lucide-react";
+import { personalInfo } from "@/data/portfolioData";
+import { useLanguage } from "@/context/LanguageContext";
+import { uiStrings, pick } from "@/data/uiStrings";
 
 export function Footer() {
-  const { personal, social } = portfolioData;
-  const [currentYear, setCurrentYear] = React.useState(2026);
-
-  React.useEffect(() => {
-    setCurrentYear(new Date().getFullYear());
-  }, []);
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+  const { lang } = useLanguage();
+  const year = 2026;
 
   return (
-    <footer className="border-t border-[#E5E4E2] dark:border-[#3A2E26] bg-white dark:bg-[#140F0D] py-12 px-4 sm:px-6 lg:px-8 text-slate-500 dark:text-[#E5E4E2]/70 text-xs transition-colors duration-200">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-        {/* Left: Branding & Role */}
-        <div className="flex flex-col items-center md:items-start text-center md:text-left gap-1">
-          <div className="flex items-center gap-2">
-            <span className="text-sm font-bold text-slate-900 dark:text-[#FAF8F6] tracking-tight font-heading">
-              {personal.fullName}
-            </span>
-            <span className="text-slate-300 dark:text-[#3A2E26]">•</span>
-            <span className="text-[#6F4E37] dark:text-[#E6E0F0] font-medium">Germany</span>
+    <footer className="bg-[#142D23] text-[#F3EADB]/80 border-t border-[#F3EADB]/12 py-8 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="flex items-center gap-3 text-center sm:text-left">
+          <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-[#2D493B] text-[#F3EADB] font-editorial text-base shrink-0">
+            MA
+            <span
+              className="w-1.5 h-1.5 rounded-full bg-[#FF7F50] ml-[1px] mt-2"
+              aria-hidden="true"
+            />
+          </span>
+          <div>
+            <p className="text-xs font-bold text-[#FFFCF7]">
+              © {year} {personalInfo.name} · {personalInfo.location}
+            </p>
+            <p className="text-[11px] text-[#F3EADB]/70">
+              {pick(uiStrings.footer.tagline, lang)}
+            </p>
           </div>
-          <p className="text-slate-500 dark:text-[#E5E4E2]/70 text-[11px]">
-            M.Sc. Data Science • University of Europe for Applied Sciences
-          </p>
         </div>
 
-        {/* Center: Social Links */}
-        <div className="flex items-center gap-3">
-          <a
-            href={social.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub Profile"
-            className="p-2 rounded-lg bg-stone-100 hover:bg-stone-200 dark:bg-[#1D1714] border border-[#E5E4E2] dark:border-[#3A2E26] text-slate-700 hover:text-slate-900 dark:text-[#E5E4E2]/80 dark:hover:text-white hover:border-[#6F4E37]/50 transition-colors"
-          >
-            <Github className="w-4 h-4 text-slate-800 dark:text-white" />
-          </a>
-
-          <a
-            href={social.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn Profile"
-            className="p-2 rounded-lg bg-stone-100 hover:bg-stone-200 dark:bg-[#1D1714] border border-[#E5E4E2] dark:border-[#3A2E26] text-slate-700 hover:text-slate-900 dark:text-[#E5E4E2]/80 dark:hover:text-[#FAF8F6] hover:border-[#6F4E37]/50 transition-colors"
-          >
-            <Linkedin className="w-4 h-4 text-[#6F4E37] dark:text-[#E6E0F0]" />
-          </a>
-
-          <a
-            href={`mailto:${social.email}`}
-            aria-label="Send Email"
-            className="p-2 rounded-lg bg-stone-100 hover:bg-stone-200 dark:bg-[#1D1714] border border-[#E5E4E2] dark:border-[#3A2E26] text-slate-700 hover:text-slate-900 dark:text-[#E5E4E2]/80 dark:hover:text-[#FAF8F6] hover:border-[#6F4E37]/50 transition-colors"
-          >
-            <Mail className="w-4 h-4 text-[#6F4E37] dark:text-[#E6E0F0]" />
-          </a>
-        </div>
-
-        {/* Right: Copyright & Back to Top */}
-        <div className="flex items-center gap-4 text-center md:text-right">
-          <p className="text-slate-500 dark:text-[#E5E4E2]/70 text-[11px]">
-            &copy; {currentYear} {personal.name}. All rights reserved.
-          </p>
-
-          <button
-            type="button"
-            onClick={scrollToTop}
-            aria-label="Scroll back to top"
-            className="p-2 rounded-lg bg-stone-100 hover:bg-stone-200 dark:bg-[#1D1714] dark:hover:bg-[#2A201B] border border-[#E5E4E2] dark:border-[#3A2E26] text-slate-700 dark:text-[#E5E4E2]/80 hover:text-slate-900 dark:hover:text-[#FAF8F6] transition-colors cursor-pointer"
-            title="Back to top"
-          >
-            <ArrowUp className="w-4 h-4" />
-          </button>
-        </div>
+        <a
+          href="#home"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#2D493B] hover:bg-[#FF7F50] text-[#F3EADB] hover:text-[#142D23] text-xs font-bold transition-colors"
+        >
+          <span>{pick(uiStrings.footer.backToTop, lang)}</span>
+          <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
+        </a>
       </div>
     </footer>
   );
