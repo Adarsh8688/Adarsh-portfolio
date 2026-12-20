@@ -2,241 +2,274 @@
 
 import React from "react";
 import Image from "next/image";
-import { portfolioData } from "@/data/portfolioData";
-import {
-  ArrowDown,
-  ArrowRight,
-  Mail,
-  MapPin,
-  TrendingDown,
-  GraduationCap,
-  ShieldCheck,
-  Target,
-} from "lucide-react";
-import { Github } from "@/components/Icons";
+import { motion } from "framer-motion";
+import { ArrowRight, Download, Mail, BarChart3, Database } from "lucide-react";
+import { Github, Linkedin } from "@/components/Icons";
+import { personalInfo } from "@/data/portfolioData";
+import { useLanguage } from "@/context/LanguageContext";
+import { uiStrings, pick } from "@/data/uiStrings";
 
 export function Hero() {
-  const { personal, social } = portfolioData;
-
-  const targetRoles = personal.targetRoles || [
-    "Junior Data Analyst",
-    "Junior Business Intelligence Analyst",
-    "Junior Data Scientist",
-    "Machine Learning Intern",
-    "Data Science Intern",
-    "Working Student — Data Analytics",
-    "Junior Power BI Analyst",
-  ];
+  const { lang } = useLanguage();
 
   return (
     <section
-      id="hero"
-      className="relative min-h-[92vh] flex items-center justify-center pt-28 sm:pt-32 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden bg-theme-page"
+      id="home"
+      className="relative overflow-hidden bg-[#F3EADB] pt-28 sm:pt-32 lg:pt-36 pb-16 sm:pb-20 lg:pb-24 px-4 sm:px-6 lg:px-8"
     >
-      {/* Subtle modern ambient background lighting accents */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[350px] bg-gradient-to-tr from-[#6F4E37]/15 via-[#E6E0F0]/12 to-transparent rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-1/3 right-10 w-[450px] h-[300px] bg-[#6F4E37]/12 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 left-10 w-[400px] h-[280px] bg-[#E6E0F0]/10 rounded-full blur-3xl pointer-events-none" />
+      {/* Oversized subtle editorial background typography */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-x-0 top-16 sm:top-10 flex justify-center overflow-hidden opacity-[0.045]"
+      >
+        <span className="font-editorial text-[24vw] sm:text-[18vw] leading-none text-[#142D23] whitespace-nowrap tracking-tight">
+          Data Systems
+        </span>
+      </div>
 
-      <div className="max-w-7xl mx-auto w-full relative z-10 flex flex-col">
-        {/* Main Hero: Layout matching uploaded reference */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center mb-12">
-          {/* Left Column: Headline, Bio, Action Buttons & Target Roles (7 cols) */}
+      {/* Subtle coral & forest soft ambient shapes (non-neon, editorial) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#2D493B]/10 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 -left-20 w-80 h-80 rounded-full bg-[#FF7F50]/12 blur-3xl"
+      />
+
+      <div className="relative z-10 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* Left Column: Editorial Introduction */}
           <div className="lg:col-span-7 flex flex-col items-start text-left">
-            {/* Bold Headline: Hello, I'm Adarsh Mamidala */}
-            <h1 className="text-4xl sm:text-6xl lg:text-[62px] font-extrabold tracking-tight leading-[1.1] mb-2 font-heading">
-              <span className="block text-slate-900 dark:text-[#FAF8F6]">
-                Hello, I&apos;m
+            {/* Status Badge */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45 }}
+              className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#FFFCF7] border border-[#2D493B]/18 shadow-sm mb-6"
+            >
+              <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF7F50] opacity-70" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#FF7F50]" />
               </span>
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#6F4E37] via-[#9E7355] to-[#B39DCE] dark:from-[#8C6549] dark:via-[#C8B8DB] dark:to-[#E6E0F0]">
-                Adarsh Mamidala
+              <span className="text-xs font-bold tracking-wide text-[#2D493B]">
+                {pick(uiStrings.hero.status, lang)}
               </span>
-            </h1>
+              <span className="text-[#2D493B]/30" aria-hidden="true">
+                •
+              </span>
+              <span className="text-xs font-medium text-[#4A574F]">
+                {lang === "en" ? "Berlin, Germany" : "Berlin, Deutschland"}
+              </span>
+            </motion.div>
 
-            {/* Professional Headline */}
-            <h2 className="text-lg sm:text-2xl font-bold text-slate-900 dark:text-[#FAF8F6] mt-2 mb-3 font-heading">
-              Data Science | Machine Learning | Data Analytics
-            </h2>
+            {/* Main Greeting */}
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.06 }}
+              className="font-editorial text-3xl sm:text-4xl lg:text-[42px] text-[#2D493B] mb-2"
+            >
+              {pick(uiStrings.hero.greeting, lang)}
+            </motion.p>
 
-            {/* Concise Mission / Bio */}
-            <p className="text-sm sm:text-base text-slate-600 dark:text-[#E5E4E2] font-normal leading-relaxed mb-8 max-w-xl">
-              Turning data into insights and building practical machine learning solutions.
-            </p>
+            {/* Professional Headline with Coral Accent */}
+            <motion.h1
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.12 }}
+              className="font-editorial text-5xl sm:text-6xl lg:text-[68px] leading-[1.03] tracking-tight text-[#142D23] mb-6"
+            >
+              <span className="block">
+                {pick(uiStrings.hero.headlineLines[0], lang)}
+              </span>
+              <span className="block">
+                {pick(uiStrings.hero.headlineLines[1], lang)}
+              </span>
+              <span className="block italic text-[#B84218]">
+                {pick(uiStrings.hero.headlineLines[2], lang).replace(/\.$/, "")}
+                <span className="text-[#FF7F50] not-italic">.</span>
+              </span>
+            </motion.h1>
 
-            {/* Action Buttons: View Projects & Contact Me */}
-            <div className="flex flex-wrap items-center gap-3.5 mb-2">
-              {/* Primary View Projects */}
+            {/* Introduction Paragraph */}
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.18 }}
+              className="text-base sm:text-lg text-[#4A574F] leading-relaxed max-w-xl mb-8"
+            >
+              {pick(uiStrings.hero.intro, lang)}
+            </motion.p>
+
+            {/* Primary & Secondary CTAs */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.24 }}
+              className="flex flex-wrap items-center gap-3.5 mb-8"
+            >
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 px-6 py-3.5 text-sm sm:text-base font-semibold text-white bg-[#6F4E37] hover:bg-[#5C3E29] rounded-xl shadow-lg shadow-[#6F4E37]/25 hover:shadow-[#6F4E37]/40 transition-all hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#142D23] hover:bg-[#2D493B] text-[#F3EADB] text-sm font-bold shadow-[0_12px_28px_-12px_rgba(20,45,35,0.55)] transition-all hover:-translate-y-0.5"
               >
-                <span>View Projects</span>
-                <ArrowRight className="w-4 h-4 ml-0.5" />
+                <span>{pick(uiStrings.hero.ctaProjects, lang)}</span>
+                <ArrowRight className="w-4 h-4 text-[#FF7F50]" aria-hidden="true" />
               </a>
 
-              {/* Secondary Contact Me */}
               <a
-                href="#contact"
-                className="inline-flex items-center gap-2 px-6 py-3.5 text-sm sm:text-base font-semibold text-slate-800 dark:text-[#FAF8F6] bg-white dark:bg-[#1D1714] hover:bg-slate-50 dark:hover:bg-[#2A201A] border border-[#E5E4E2] dark:border-[#3A2E26] rounded-xl transition-all hover:-translate-y-0.5 shadow-sm"
+                href="#cv"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#FFFCF7] hover:bg-[#E8DCC7]/60 text-[#142D23] border border-[#2D493B]/25 text-sm font-bold shadow-sm transition-all hover:-translate-y-0.5"
               >
-                <span>Contact Me</span>
-                <Mail className="w-4 h-4 ml-0.5 text-[#6F4E37] dark:text-[#E6E0F0]" />
+                <Download className="w-4 h-4 text-[#B84218]" aria-hidden="true" />
+                <span>{pick(uiStrings.hero.ctaCv, lang)}</span>
               </a>
-            </div>
+            </motion.div>
 
-            {/* Target Roles Pills */}
-            <div className="mt-8 pt-2 w-full">
-              <span className="text-[11px] font-mono tracking-widest uppercase text-slate-500 dark:text-[#E5E4E2] font-bold block mb-3">
-                TARGET ROLES:
+            {/* Secondary Profile Links: GitHub | LinkedIn | Email */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="flex flex-wrap items-center gap-2 sm:gap-4 text-sm font-semibold text-[#2D493B]"
+            >
+              <a
+                href={personalInfo.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 py-1.5 px-2.5 -ml-2.5 rounded-xl hover:bg-[#2D493B]/8 transition-colors"
+              >
+                <Github className="w-4 h-4 text-[#142D23]" />
+                <span>GitHub</span>
+              </a>
+              <span className="text-[#2D493B]/30" aria-hidden="true">
+                |
               </span>
-              <div className="flex flex-wrap gap-2">
-                {targetRoles.map((role) => (
-                  <span
-                    key={role}
-                    className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-[#1D1714] text-slate-700 dark:text-[#E5E4E2] border border-[#E5E4E2] dark:border-[#3A2E26] hover:border-[#6F4E37]/40 dark:hover:border-[#E6E0F0]/40 transition-colors shadow-sm"
-                  >
-                    {role}
-                  </span>
-                ))}
-              </div>
-            </div>
+              <a
+                href={personalInfo.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 py-1.5 px-2.5 rounded-xl hover:bg-[#2D493B]/8 transition-colors"
+              >
+                <Linkedin className="w-4 h-4 text-[#142D23]" />
+                <span>LinkedIn</span>
+              </a>
+              <span className="text-[#2D493B]/30" aria-hidden="true">
+                |
+              </span>
+              <a
+                href={`mailto:${personalInfo.email}`}
+                className="inline-flex items-center gap-2 py-1.5 px-2.5 rounded-xl hover:bg-[#2D493B]/8 transition-colors"
+              >
+                <Mail className="w-4 h-4 text-[#B84218]" aria-hidden="true" />
+                <span className="break-all sm:break-normal">Email</span>
+              </a>
+            </motion.div>
           </div>
 
-          {/* Right Column: Circular Portrait & Overlapping Glassmorphic Info Card (5 cols) */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end mt-4 lg:mt-0">
-            <div className="relative flex items-center justify-center">
-              {/* Decorative Dot Matrix on Left Behind Avatar */}
-              <div className="hidden sm:grid absolute -left-8 sm:-left-12 top-1/3 grid-cols-4 gap-2 opacity-35 pointer-events-none z-0">
-                {Array.from({ length: 24 }).map((_, i) => (
-                  <span key={i} className="w-1.5 h-1.5 rounded-full bg-[#6F4E37] dark:bg-[#E6E0F0]" />
-                ))}
-              </div>
-
-              {/* Ambient Glow Aura */}
-              <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#6F4E37]/25 via-[#E6E0F0]/20 to-[#E5E4E2]/15 blur-3xl scale-125 pointer-events-none" />
-
-              {/* Orbital Ring Container */}
-              <div className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 rounded-full flex items-center justify-center">
-                {/* Thin outer orbital ring */}
-                <div className="absolute -inset-3.5 sm:-inset-4 rounded-full border border-[#6F4E37]/35 dark:border-[#E6E0F0]/30 pointer-events-none" />
-
-                {/* Circular Portrait Photo */}
-                <div className="relative w-full h-full rounded-full overflow-hidden shadow-2xl border-4 border-white dark:border-[#140F0D] ring-1 ring-[#6F4E37]/30 z-10">
-                  <Image
-                    src="/images/adarsh.png"
-                    alt="Adarsh Mamidala - Data Science & Machine Learning"
-                    fill
-                    priority
-                    sizes="(max-width: 768px) 280px, 400px"
-                    className="object-cover object-center"
-                  />
-                </div>
-              </div>
-
-              {/* Floating Overlapping Card (Focus / Projects / Based in) */}
-              <div className="absolute -right-2 sm:-right-4 lg:-right-6 bottom-0 sm:bottom-4 z-20 bg-white/95 dark:bg-[#1D1714]/95 backdrop-blur-xl border border-[#E5E4E2] dark:border-[#3A2E26] rounded-2xl p-4 sm:p-5 shadow-2xl shadow-black/20 flex flex-col gap-3.5 min-w-[195px] sm:min-w-[210px]">
-                {/* Focus: Data Science */}
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-[#E6E0F0]/50 dark:bg-[#6F4E37]/25 border border-[#6F4E37]/20 dark:border-[#E6E0F0]/25 text-[#6F4E37] dark:text-[#E6E0F0] flex items-center justify-center shrink-0">
-                    <Target className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-medium text-slate-400 dark:text-[#E5E4E2]/70 uppercase tracking-wider">Focus</p>
-                    <p className="text-xs sm:text-sm font-bold text-slate-900 dark:text-[#FAF8F6] font-heading">
-                      Data Science
-                    </p>
-                  </div>
-                </div>
-
-                {/* Projects: GitHub */}
-                <a
-                  href={social.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 group/link hover:opacity-90 transition-opacity"
-                >
-                  <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#140F0D] border border-[#E5E4E2] dark:border-[#3A2E26] text-slate-800 dark:text-white flex items-center justify-center shrink-0 group-hover/link:border-[#6F4E37]/60">
-                    <Github className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-medium text-slate-400 dark:text-[#E5E4E2]/70 uppercase tracking-wider">Projects</p>
-                    <p className="text-xs sm:text-sm font-bold text-slate-900 dark:text-[#FAF8F6] font-heading group-hover/link:text-[#6F4E37] dark:group-hover/link:text-[#E6E0F0] transition-colors">
-                      GitHub
-                    </p>
-                  </div>
-                </a>
-
-                {/* Based in: Germany */}
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-[#E6E0F0]/50 dark:bg-[#6F4E37]/25 border border-[#6F4E37]/20 dark:border-[#E6E0F0]/25 text-[#6F4E37] dark:text-[#E6E0F0] flex items-center justify-center shrink-0">
-                    <MapPin className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-medium text-slate-400 dark:text-[#E5E4E2]/70 uppercase tracking-wider">Based in</p>
-                    <p className="text-xs sm:text-sm font-bold text-slate-900 dark:text-[#FAF8F6] font-heading">
-                      {personal.location || "Germany"}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Proof Badges Grid (18.4% Thesis, M.Sc. Data Science, Coursera & GDPR) */}
-        <div className="w-full grid grid-cols-1 sm:grid-cols-3 gap-4 pt-8 border-t border-[#E5E4E2] dark:border-[#3A2E26]">
-          <div className="flex items-center gap-3.5 p-4 rounded-xl bg-white dark:bg-[#1D1714] border border-[#E5E4E2] dark:border-[#3A2E26] text-left hover:border-[#6F4E37]/40 dark:hover:border-[#E6E0F0]/40 transition-colors shadow-sm">
-            <div className="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0">
-              <TrendingDown className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="text-xs font-bold text-slate-900 dark:text-[#FAF8F6] tracking-tight font-heading">
-                18.4% Error Reduction
-              </p>
-              <p className="text-[11px] text-slate-500 dark:text-[#E5E4E2]">
-                Master&apos;s Thesis • METR-LA Spatio-Temporal GNN
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3.5 p-4 rounded-xl bg-white dark:bg-[#1D1714] border border-[#E5E4E2] dark:border-[#3A2E26] text-left hover:border-[#6F4E37]/40 dark:hover:border-[#E6E0F0]/40 transition-colors shadow-sm">
-            <div className="p-2.5 rounded-lg bg-[#6F4E37]/10 dark:bg-[#6F4E37]/30 text-[#6F4E37] dark:text-[#E6E0F0] shrink-0">
-              <GraduationCap className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="text-xs font-bold text-slate-900 dark:text-[#FAF8F6] tracking-tight font-heading">
-                M.Sc. Data Science
-              </p>
-              <p className="text-[11px] text-slate-500 dark:text-[#E5E4E2]">
-                Completed August 2026 • UE Germany
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3.5 p-4 rounded-xl bg-white dark:bg-[#1D1714] border border-[#E5E4E2] dark:border-[#3A2E26] text-left hover:border-[#6F4E37]/40 dark:hover:border-[#E6E0F0]/40 transition-colors shadow-sm">
-            <div className="p-2.5 rounded-lg bg-[#E6E0F0]/60 dark:bg-[#E6E0F0]/15 text-[#6F4E37] dark:text-[#E6E0F0] shrink-0">
-              <ShieldCheck className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="text-xs font-bold text-slate-900 dark:text-[#FAF8F6] tracking-tight font-heading">
-                Coursera &amp; GDPR Certified
-              </p>
-              <p className="text-[11px] text-slate-500 dark:text-[#E5E4E2]">
-                Verified SQL, Python, DS &amp; Privacy Law
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Scroll Down Indicator */}
-        <div className="mt-10 flex flex-col items-center">
-          <a
-            href="#ai-presenter"
-            className="group inline-flex flex-col items-center gap-1.5 text-[11px] font-mono tracking-widest uppercase text-slate-500 hover:text-[#6F4E37] dark:text-[#E5E4E2] dark:hover:text-[#E6E0F0] transition-colors"
+          {/* Right Column: Real Portrait inside Organic Forest Frame */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: 18 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.14 }}
+            className="lg:col-span-5 flex justify-center lg:justify-end"
           >
-            <span>Scroll Down</span>
-            <ArrowDown className="w-4 h-4 animate-bounce text-[#6F4E37] dark:text-[#E6E0F0]" />
-          </a>
+            <div className="relative w-full max-w-[380px] sm:max-w-[420px]">
+              {/* Organic Forest Green Gradient Backing Shape */}
+              <div
+                aria-hidden="true"
+                className="absolute -inset-4 sm:-inset-5 rounded-[42%_58%_48%_52%/44%_40%_60%_56%] bg-gradient-to-br from-[#2D493B] via-[#1E3B2E] to-[#142D23] opacity-95 rotate-3"
+              />
+
+              {/* Subtle Coral Decorative Arc / Dot */}
+              <div
+                aria-hidden="true"
+                className="absolute -top-3 -right-3 w-20 h-20 rounded-full border-[3px] border-[#FF7F50]"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute -bottom-5 -left-4 w-12 h-12 rounded-2xl bg-[#FF7F50] rotate-12 shadow-md"
+              />
+
+              {/* Real Portrait Card */}
+              <div className="relative z-10 rounded-[28px] overflow-hidden border-[5px] border-[#FFFCF7] bg-[#142D23] shadow-[0_24px_55px_-20px_rgba(20,45,35,0.45)] aspect-[4/4.6]">
+                <Image
+                  src={personalInfo.portrait.main}
+                  alt={pick(uiStrings.hero.photoAlt, lang)}
+                  fill
+                  priority
+                  sizes="(max-width: 640px) 90vw, (max-width: 1024px) 420px, 440px"
+                  className="object-cover object-[50%_20%]"
+                />
+                {/* Soft bottom scrim for crisp nameplate */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#142D23]/90 via-[#142D23]/40 to-transparent"
+                />
+                <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between text-[#FFFCF7]">
+                  <div>
+                    <p className="font-editorial text-xl leading-tight">
+                      {personalInfo.name}
+                    </p>
+                    <p className="text-xs text-[#F3EADB]/90 font-medium">
+                      M.Sc. Data Science · UE Germany
+                    </p>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full bg-[#FF7F50] text-[#142D23] text-[10px] font-extrabold uppercase tracking-wider shrink-0">
+                    2026
+                  </span>
+                </div>
+              </div>
+
+              {/* Floating Mini Data Viz Card 1 — Top Left */}
+              <div
+                aria-hidden="true"
+                className="hidden sm:flex absolute -left-10 top-10 z-20 items-center gap-3 px-3.5 py-2.5 rounded-2xl bg-[#FFFCF7] border border-[#2D493B]/15 shadow-[0_14px_30px_-14px_rgba(20,45,35,0.3)]"
+              >
+                <div className="w-9 h-9 rounded-xl bg-[#2D493B]/10 flex items-center justify-center text-[#2D493B]">
+                  <Database className="w-4 h-4" />
+                </div>
+                <div className="leading-tight">
+                  <p className="text-xs font-extrabold text-[#142D23]">
+                    84 ms median
+                  </p>
+                  <p className="text-[10px] font-medium text-[#4A574F]">
+                    120K rows · PostgreSQL
+                  </p>
+                </div>
+              </div>
+
+              {/* Floating Mini Data Viz Card 2 — Bottom Right */}
+              <div
+                aria-hidden="true"
+                className="hidden sm:flex absolute -right-7 bottom-14 z-20 flex-col gap-1.5 px-3.5 py-2.5 rounded-2xl bg-[#142D23] text-[#F3EADB] border border-[#2D493B] shadow-[0_16px_32px_-12px_rgba(20,45,35,0.45)] min-w-[148px]"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#F3EADB]/80">
+                    Test ROC-AUC
+                  </span>
+                  <BarChart3 className="w-3.5 h-3.5 text-[#FF7F50]" />
+                </div>
+                <div className="flex items-baseline gap-1.5">
+                  <span className="font-editorial text-xl text-[#FFFCF7] leading-none">
+                    0.7744
+                  </span>
+                  <span className="text-[10px] font-semibold text-[#FF7F50]">
+                    LightGBM
+                  </span>
+                </div>
+                {/* Minimal authentic bar visual */}
+                <div className="flex items-end gap-1 h-4 pt-0.5">
+                  <span className="w-2.5 h-2 rounded-sm bg-[#2D493B]" />
+                  <span className="w-2.5 h-3 rounded-sm bg-[#2D493B]" />
+                  <span className="w-2.5 h-2.5 rounded-sm bg-[#F3EADB]/50" />
+                  <span className="w-2.5 h-4 rounded-sm bg-[#FF7F50]" />
+                  <span className="w-2.5 h-3.5 rounded-sm bg-[#F3EADB]/80" />
+                  <span className="w-2.5 h-4 rounded-sm bg-[#FF7F50]" />
+                </div>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

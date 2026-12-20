@@ -1,57 +1,76 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Inter } from "next/font/google";
-import { ThemeProvider } from "@/context/ThemeContext";
+import { DM_Serif_Display, Manrope } from "next/font/google";
+import { LanguageProvider } from "@/context/LanguageContext";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const dmSerif = DM_Serif_Display({
   variable: "--font-heading",
+  weight: ["400"],
+  style: ["normal", "italic"],
   subsets: ["latin"],
   display: "swap",
 });
 
-const inter = Inter({
+const manrope = Manrope({
   variable: "--font-body",
+  weight: ["400", "500", "600", "700", "800"],
   subsets: ["latin"],
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#140F0D",
-  colorScheme: "dark light",
+  themeColor: "#F3EADB",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
 
 export const metadata: Metadata = {
-  title: "Adarsh | Data Science, Machine Learning & AI",
+  title: "Mamidala Adarsh | Data Analytics, Data Engineering & Applied AI | Berlin",
   description:
-    "Portfolio of Adarsh, M.Sc. Data Science graduate based in Germany (completed August 2026). Spatio-Temporal Graph Neural Networks, Machine Learning, and Big Data Engineering.",
+    "Explore Mamidala Adarsh's portfolio of data engineering, business intelligence, machine learning and predictive analytics projects.",
   keywords: [
-    "Adarsh",
     "Mamidala Adarsh",
+    "Adarsh Mamidala",
+    "Data Analyst Berlin",
+    "Data Engineer Berlin",
     "Data Science Germany",
-    "Machine Learning",
-    "Artificial Intelligence",
-    "Graph Neural Networks",
-    "Traffic Speed Forecasting",
-    "Python",
-    "SQL",
+    "Applied AI",
+    "Power BI",
+    "PostgreSQL",
+    "Apache Airflow",
+    "dbt",
+    "LightGBM",
+    "MLflow",
+    "LangGraph",
+    "FastAPI",
   ],
-  authors: [{ name: "Adarsh (Mamidala Adarsh)" }],
+  authors: [{ name: "Mamidala Adarsh" }],
+  metadataBase: new URL("https://adarsh-portfolio-eight-gamma.vercel.app"),
   openGraph: {
-    title: "Adarsh | Data Science, Machine Learning & AI",
+    title: "Mamidala Adarsh | Data Analytics, Data Engineering & Applied AI | Berlin",
     description:
-      "Explore machine learning research, spatio-temporal graph neural networks, and data platforms by Adarsh, Germany.",
+      "Explore Mamidala Adarsh's portfolio of data engineering, business intelligence, machine learning and predictive analytics projects.",
     url: "https://adarsh-portfolio-eight-gamma.vercel.app",
-    siteName: "Adarsh Portfolio",
+    siteName: "Mamidala Adarsh Portfolio",
     type: "website",
     locale: "en_US",
+    alternateLocale: ["de_DE"],
+    images: [
+      {
+        url: "/images/projects/edh/powerbi-overview.webp",
+        width: 1354,
+        height: 730,
+        alt: "Mamidala Adarsh — Data Analytics, Data Engineering & Applied AI Portfolio",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Adarsh | Data Science, Machine Learning & AI",
+    title: "Mamidala Adarsh | Data Analytics, Data Engineering & Applied AI | Berlin",
     description:
-      "M.Sc. Data Science graduate based in Germany (completed August 2026). Machine Learning & AI practitioner.",
+      "Explore Mamidala Adarsh's portfolio of data engineering, business intelligence, machine learning and predictive analytics projects.",
+    images: ["/images/projects/edh/powerbi-overview.webp"],
   },
   robots: {
     index: true,
@@ -67,31 +86,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      className={`${dmSerif.variable} ${manrope.variable} scroll-smooth`}
       suppressHydrationWarning
-      className={`${spaceGrotesk.variable} ${inter.variable} scroll-smooth dark`}
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  var saved = localStorage.getItem('portfolio-theme');
-                  if (saved === 'light') {
-                    document.documentElement.classList.remove('dark');
-                    document.documentElement.style.colorScheme = 'light';
-                  } else {
-                    document.documentElement.classList.add('dark');
-                    document.documentElement.style.colorScheme = 'dark';
-                  }
-                } catch(e) {}
-              })();
-            `,
-          }}
-        />
-      </head>
-      <body className="min-h-screen bg-theme-page text-theme-primary font-sans antialiased selection:bg-[#6F4E37]/25 selection:text-[#6F4E37] dark:selection:bg-[#6F4E37]/40 dark:selection:text-[#E6E0F0] transition-colors duration-200">
-        <ThemeProvider>{children}</ThemeProvider>
+      <body className="bg-grain min-h-screen bg-[#F3EADB] text-[#202823] font-sans antialiased selection:bg-[#2D493B] selection:text-[#F3EADB]">
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );
